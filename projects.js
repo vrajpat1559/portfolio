@@ -64,6 +64,7 @@ const PROJECTS = [
 
   {
     id: "hw-accelerator",
+    pin: 1,                                // lowest pin number shows first
     repo: "vrajpat1559/AI-Hardware-Accelerator",
     title: "AI Accelerator Simulator + Systolic Array RTL",
     start: "2026-08-30",

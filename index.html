@@ -415,7 +415,7 @@
   /* ---- work ---- */
   const order = { "in-progress": 0, completed: 1, planned: 2 };
   const shown = PROJECTS.filter(p => p.status !== "planned");   // planned projects appear once their repo exists
-  const sorted = [...shown].sort((a, b) => order[a.status] - order[b.status] || (a.status === "planned" ? parse(a.start) - parse(b.start) : parse(b.start) - parse(a.start)));
+  const sorted = [...shown].sort((a, b) => ((a.pin || 99) - (b.pin || 99)) || order[a.status] - order[b.status] || (a.status === "planned" ? parse(a.start) - parse(b.start) : parse(b.start) - parse(a.start)));
   $("#work-list").innerHTML = sorted.map((p, i) => {
     const ms = [...(p.milestones || [])].sort((a, b) => parse(b.date) - parse(a.date));
     const range = p.end && fmt(p.end) === fmt(p.start) ? fmt(p.start) : `${fmt(p.start)} — ${p.end ? fmt(p.end) : p.status === "planned" ? "upcoming" : "present"}`;
