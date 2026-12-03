@@ -138,6 +138,70 @@ const PROJECTS = [
     links: [],
   },
 
+  {
+    id: "spherex-blink",
+    repo: "vrajpat1559/PLANETX-Hackathon",
+    title: "SPHEREx Blink",
+    start: "2026-11-14",
+    end: "2026-11-17",
+    status: "completed",
+    progress: { value: 100, basis: "Completed" },
+    featured: false,
+    summary:
+      "Hackathon web tool that stacks NASA SPHEREx exposures into one image per visit and lets you blink between visits months apart, so anything that moves or changes brightness stands out.",
+    description:
+      "Built in four days for the PLANETX hackathon with one teammate. Type a sky position or object name; the backend finds every SPHEREx exposure covering it, groups them into visits, cuts out and aligns each exposure on a shared north-up grid, and median-stacks them. Pixels are read straight from NASA's public archive on Amazon S3, downloading only what covers the field, with IRSA's cutout service as a fallback. The browser receives real brightness values rather than finished pictures, so it can blink, subtract, and highlight changes on one shared scale. Fifteen years of WISE history are placed on the same grid so fast-moving stars visibly walk across the frame. Deployed on Render within a 512 MB memory budget, with an on-disk cache and automatic pickup of new SPHEREx data releases.",
+    tech: ["Python", "FastAPI", "NumPy", "JavaScript", "Amazon S3", "Render"],
+    tags: ["Software", "Astronomy", "Hackathon"],
+    highlights: [
+      "Per-visit median stacking on a north-up grid instead of blinking raw exposures, which flicker because SPHEREx filters change colour across the detector",
+      "Reads only the needed pixels from the S3 archive, with IRSA cutouts as an automatic fallback when the service rate-limits",
+      "Change highlighting paints brightening green and fading magenta, so a moving star shows as a colour pair",
+      "WISE images from 2010 to 2024 converted to the same grid and brightness units for a 15-year timeline",
+      "Kept within Render's 512 MB free tier by streaming archive searches and capping the cache at 1000 MB",
+    ],
+    milestones: [
+      { date: "2026-11-14", text: "Viewer scaffold; SPHEREx pixels read from S3; green/magenta change highlighting" },
+      { date: "2026-11-15", text: "Page redesigned around a full-screen telescope image; WISE history loaded from S3 with a cache pre-warm" },
+      { date: "2026-11-16", text: "Deployed on Render with auto-redeploys; server kept within the 512 MB free plan" },
+      { date: "2026-11-17", text: "Phone layout fixed; archive searches streamed to cut memory; final hackathon submission" },
+    ],
+    links: [
+      { label: "GitHub", url: "https://github.com/vrajpat1559/PLANETX-Hackathon" },
+    ],
+  },
+
+  {
+    id: "tether",
+    repo: "vrajpat1559/Tether",
+    title: "Tether",
+    start: "2026-11-16",
+    end: null,
+    status: "in-progress",
+    progress: { value: 75, basis: "v1 built and running on a phone; on-device verification checklist still open" },
+    featured: false,
+    summary:
+      "An iPhone app for voice reminders that never leaves the phone: offline speech in, on-device voice out, encrypted storage, and alerts that keep nudging until you deal with them.",
+    description:
+      "Version 1 is iPhone-only with no network and no cloud model. Speech is recognised offline, dates are parsed without a model, and replies are spoken by a Core ML text-to-speech voice. Items are stored in AES-GCM sealed files with keys in the keychain, split into a private vault and a shareable store with separate keys; health, money, and people's names are always private, and the on-device model may only make an item more private, never less. A nudge planner escalates alerts and replans on every launch while staying under iOS's 64-notification limit, with voice clips generated on device used as the alert sound when the phone is locked. Capture works from the Action Button or Siri with the phone locked. The home screen is a map of everything the app holds, linked by reasons like 'said together' or 'both mention Priya'. The brain lives in a Swift package that is tested without a phone.",
+    tech: ["Swift", "SwiftUI", "Core ML", "CryptoKit", "XCTest"],
+    tags: ["Software", "iOS"],
+    highlights: [
+      "Fully offline: on-device speech recognition, Core ML voice, and optional Apple Foundation Models, with no network calls",
+      "Two encrypted stores (private and shareable) with separate keys; a test enforces that the cloud stub can only see the shareable one",
+      "Nudge planner that escalates, respects quiet hours, and stays under the 64-alert limit while never letting an ignored reminder go silent",
+      "Hands-free capture while locked through the Action Button and Siri",
+    ],
+    milestones: [
+      { date: "2026-11-17", text: "v1: on-device voice reminders with Core ML speech and offline conversation" },
+      { date: "2026-11-18", text: "Nudge status, audio nags, daily brief, open loops, and an Obsidian vault bridge" },
+      { date: "2026-11-19", text: "Map home screen, constellation Live Activity, and an Action Button intent that works locked" },
+      { date: "2026-11-21", text: "Search across what was said; voice reads numbers, dates, and names; stability pass with on-phone diagnostics" },
+      { date: "2026-11-24", text: "Visual polish: indigo accent in dark mode and a cleaner home row" },
+    ],
+    links: [],   // repo is private
+  },
+
   // ---------------------------------------------------------------------------
   // Template — copy, uncomment, and fill in:
   // ---------------------------------------------------------------------------
@@ -165,4 +229,5 @@ const SKILL_GROUPS = {
   "Verification": ["Self-checking Testbenches", "Directed Test Development", "Functional Simulation", "UVM"],
   "Tools":        ["Icarus Verilog", "GTKWave", "Quartus Prime", "Questa", "Git"],
   "Hardware":     ["FPGA Synthesis & Implementation", "FSM Design", "UART Protocols", "Intel Cyclone 10 FPGA", "RISC-V RV32I"],
+  "Software":     ["Swift", "SwiftUI", "Core ML", "FastAPI", "NumPy", "JavaScript", "Amazon S3", "Render"],
 };
