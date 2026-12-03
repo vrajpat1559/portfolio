@@ -55,6 +55,7 @@ const PROJECTS = [
       { date: "2026-09-01", text: "Receiver testbench passing" },
       { date: "2026-09-13", text: "Full-duplex loopback testbench passing; TX bench moved to non-blocking assignments" },
       { date: "2026-09-14", text: "README written; Quartus project file cleaned up (top-level entity, stale source entries)" },
+      { date: "2026-10-13", text: "Top-level module wiring TX and RX to board I/O complete; next step is board deployment" },
     ],
     links: [
       { label: "GitHub", url: "https://github.com/vrajpat1559/UART" },
