@@ -35,13 +35,13 @@
     --cond: "Archivo Narrow", "Arial Narrow", Impact, sans-serif;
   }
   :root[data-theme="dark"] {
-    --bg: #0d1220;
-    --bg-mint: #0f2a26;
-    --bg-lav: #1a1738;
-    --panel: #151b2c;
-    --panel-2: #1c2438;
-    --line: #26304a;
-    --line-strong: #3a4763;
+    --bg: #050505;
+    --bg-mint: #050505;
+    --bg-lav: #050505;
+    --panel: #050505;
+    --panel-2: #111111;
+    --line: #2a2a2a;
+    --line-strong: #3a3a3a;
     --text: #e7ecf7;
     --text-2: #aab5cc;
     --text-3: #6f7d9c;
@@ -54,8 +54,12 @@
     --ok: #3dd383; --ok-soft: #10301f;
     --live: #e0a54a; --live-soft: #33270d;
     --plan: #9aa3b8; --plan-soft: #1f2536;
-    --dot: #33395a; --trace: #7c6ad0; --chip: #12312a; --chip-line: #2f8a76; --chip-inner: #17203a; --chip-inner-line: #3a4a7a;
+    --dot: #2a2a2a; --trace: #7c6ad0; --chip: #0d1f1a; --chip-line: #2f8a76; --chip-inner: #0b0b0b; --chip-inner-line: #3a4a7a;
   }
+  :root[data-theme="dark"] #work { --band: #050505; --rule: #2a2a2a; --ink-3: #9a9a9a; }
+  :root[data-theme="dark"] .card .num, :root[data-theme="dark"] .card .meta .done { color: #3fc9b0; }
+  :root[data-theme="dark"] .rule i { background: #3fc9b0; }
+  :root[data-theme="dark"] .theme-btn { background: #111; border-color: #2a2a2a; }
   :root { --dot: #c9c3e6; --trace: #a48fe0; --chip: #e6f5ef; --chip-line: #8fd3c0; --chip-inner: #f4f8fc; --chip-inner-line: #9fb3d9; }
   html { color-scheme: light; } html[data-theme="dark"] { color-scheme: dark; }
   * { box-sizing: border-box; }
