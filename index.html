@@ -56,7 +56,7 @@
     --plan: #9aa3b8; --plan-soft: #1f2536;
     --dot: #2a2a2a; --trace: #7c6ad0; --chip: #0d1f1a; --chip-line: #2f8a76; --chip-inner: #0b0b0b; --chip-inner-line: #3a4a7a;
   }
-  :root[data-theme="dark"] #work { --band: #050505; --rule: #2a2a2a; --ink-3: #9a9a9a; }
+  :root[data-theme="dark"] #work { --ink: #f1f1f1; --ink-2: #cfcfcf; --ink-3: #9a9a9a; --rule: #2a2a2a; --band: #050505; }
   :root[data-theme="dark"] .card .num, :root[data-theme="dark"] .card .meta .done { color: #3fc9b0; }
   :root[data-theme="dark"] .rule i { background: #3fc9b0; }
   :root[data-theme="dark"] .theme-btn { background: #111; border-color: #2a2a2a; }
@@ -174,13 +174,13 @@
 
   /* ---------- work (filing bands) ---------- */
   #work {
-    --ink: #f1f1f1; --ink-2: #cfcfcf; --ink-3: #9a9a9a; --rule: #3a3a3a; --band: #111;
+    --ink: var(--text); --ink-2: var(--text-2); --ink-3: var(--text-3); --rule: var(--line); --band: var(--bg);
     background: var(--band); color: var(--ink); max-width: none;
     padding-inline: max(40px, calc((100% - 1240px) / 2)); padding-block: 72px 0;
   }
   #work .sec-head { margin-bottom: 40px; }
   #work h2 { color: var(--ink); }
-  #work h2 em { color: #9ad8cb; }
+  #work h2 em { color: var(--teal); }
   .work { display: block; margin-inline: calc(-1 * max(40px, (100% - 1240px) / 2)); }
   .card {
     display: grid; grid-template-columns: 150px 1.05fr 1fr; gap: 48px; align-items: end;
@@ -188,22 +188,22 @@
     scroll-margin-top: 110px; min-width: 0;
   }
   .card:last-child { border-bottom: 2px solid var(--ink); }
-  .card .num { font-family: var(--cond); font-weight: 700; font-size: 104px; line-height: .85; color: var(--ink); letter-spacing: -.02em; }
+  .card .num { font-family: var(--cond); font-weight: 700; font-size: 104px; line-height: .85; color: var(--teal); letter-spacing: -.02em; }
   .card .meta { font-family: var(--mono); font-size: 12px; color: var(--ink-3); letter-spacing: .08em; text-transform: uppercase; line-height: 1.7; }
   .card .meta b { color: var(--ink); font-weight: 500; }
-  .card .meta .done { color: #9ad8cb; }
+  .card .meta .done { color: var(--ok); }
   .card h3 { margin: 10px 0 12px; font-family: var(--cond); font-weight: 700; font-size: clamp(34px, 3.6vw, 48px); line-height: .95; text-transform: uppercase; letter-spacing: -.01em; color: var(--ink); }
   .card .summary { margin: 0 0 16px; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
   .rule { height: 3px; background: var(--rule); position: relative; }
-  .rule i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink); transition: width .6s ease; }
-  .card.completed .rule i { background: #9ad8cb; }
+  .rule i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--teal); transition: width .6s ease; }
+  .card.completed .rule i { background: var(--ok); }
   .pct { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-top: 8px; letter-spacing: .04em; }
   .card-links { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
   .card-links a, .expand {
     font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--ink); background: none; border: none; cursor: pointer; padding: 0 0 2px;
     border-bottom: 1px solid var(--ink); text-transform: uppercase;
   }
-  .card-links a:hover, .expand:hover { color: #9ad8cb; border-color: #9ad8cb; }
+  .card-links a:hover, .expand:hover { color: var(--teal); border-color: var(--teal); }
   .expand svg { display: none; }
   .details { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
   .card.open .details { grid-template-rows: 1fr; }
@@ -214,7 +214,7 @@
   .details p { margin: 0 0 18px; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
   .hl { margin: 0 0 18px; padding-left: 18px; color: var(--ink-2); font-size: 14.5px; }
   .hl li { margin-bottom: 6px; }
-  .hl li::marker { color: #9ad8cb; }
+  .hl li::marker { color: var(--teal); }
   .ms { list-style: none; margin: 0; padding: 0; }
   .ms li { padding: 0 0 10px 0; font-size: 14px; color: var(--ink-2); line-height: 1.45; display: grid; grid-template-columns: 96px 1fr; gap: 12px; }
   .ms .d { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); padding-top: 2px; }
