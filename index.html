@@ -101,10 +101,10 @@
       radial-gradient(900px 600px at 100% 30%, var(--bg-lav), transparent 60%),
       var(--bg);
   }
-  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 60px; padding-block: 120px 80px; align-items: center; }
+  .hero { display: block; padding-block: 120px 80px; }
   .hero .eyebrow { color: var(--teal-deep); margin-bottom: 44px; }
-  h1 { font-size: clamp(56px, 6.6vw, 96px); line-height: 1; font-weight: 600; margin-bottom: 40px; }
-  h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--teal); letter-spacing: 0; }
+  h1 { font-size: clamp(40px, 6.6vw, 88px); line-height: 1; font-weight: 600; margin-bottom: 40px; }
+  h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--teal); letter-spacing: 0; display: block; }
   .subhead { font-size: clamp(22px, 2.4vw, 34px); line-height: 1.35; font-weight: 400; color: var(--text); margin: 0 0 30px; max-width: 24ch; }
   .tagline { font-size: clamp(17px, 1.5vw, 22px); color: var(--text-2); margin: 0 0 56px; max-width: 46ch; line-height: 1.7; }
   .cta {
@@ -252,7 +252,7 @@
 
   /* ---------- responsive ---------- */
   @media (max-width: 1000px) {
-    .hero { grid-template-columns: 1fr; padding-block: 72px 56px; gap: 48px; }
+    .hero { padding-block: 72px 56px; }
     .figure { width: 100%; }
 
     .card { grid-template-columns: 1fr; gap: 18px; padding: 36px 20px; align-items: start; }
@@ -305,39 +305,6 @@
     <div>
       <h1 id="headline"></h1>
       <a class="cta" href="#work">Explore Selected Work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 8v9H8"/></svg></a>
-    </div>
-
-    <div class="figure" aria-hidden="true">
-      <svg viewBox="0 0 640 400" fill="none">
-        <defs>
-          <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" style="fill:var(--dot)"/></pattern>
-        </defs>
-        <rect x="0" y="0" width="640" height="400" fill="url(#dots)"/>
-        <g style="stroke:var(--trace)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <!-- top pins -->
-          <path d="M228 10v112M320 10v112M412 10v112"/>
-          <!-- bottom pins -->
-          <path d="M228 288v102M320 288v102M412 288v102"/>
-          <!-- left traces -->
-          <path d="M0 122h92v44h64"/>
-          <path d="M0 240h60v-26h96"/>
-          <path d="M0 330h64v-24h44v24h46"/>
-          <!-- right traces -->
-          <path d="M484 112h90v-24h66"/>
-          <path d="M484 190h60v-70h96"/>
-          <path d="M484 262h92v-30h64"/>
-        </g>
-        <g style="fill:var(--purple)">
-          <circle cx="92" cy="122" r="5.5"/><circle cx="60" cy="240" r="5.5"/>
-          <circle cx="574" cy="112" r="5.5"/><circle cx="576" cy="262" r="5.5"/>
-        </g>
-        <!-- chip -->
-        <rect x="156" y="122" width="328" height="166" rx="22" style="fill:var(--chip);stroke:var(--chip-line)" stroke-width="2.5"/>
-        <rect x="180" y="146" width="280" height="118" rx="10" style="fill:var(--chip-inner);stroke:var(--chip-inner-line)" stroke-width="1.8"/>
-        <text x="320" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17" letter-spacing="6" style="fill:var(--text)">DESIGN</text>
-        <path class="wave" d="M204 232h20v-20h20v20h20v-20h22v20h22v-20h22v20h22v-20h22v20h24v-20h18v20h20" style="stroke:var(--teal)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-      </svg>
-      <div class="fig-foot"><span>Design</span><span class="arr">→</span><span>Verify</span><span class="arr">→</span><span>Demonstrate</span></div>
     </div>
   </header>
 
