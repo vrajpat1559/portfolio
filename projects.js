@@ -28,7 +28,7 @@ const PROFILE = {
 const PROJECTS = [
   {
     id: "uart",
-    pin: 1,                                // lowest pin number shows first
+    pin: 2,
     repo: "vrajpat1559/UART",              // GitHub repo the sync routine watches
     title: "UART Transceiver",
     start: "2026-06-01",                   // matches the resume (June 2026); first commit was Aug 2026
@@ -65,7 +65,7 @@ const PROJECTS = [
 
   {
     id: "hw-accelerator",
-    pin: 2,
+    pin: 3,
     repo: "vrajpat1559/AI-Hardware-Accelerator",
     title: "TPU-Style Systolic Array Accelerator",
     start: "2026-08-30",
@@ -142,6 +142,7 @@ const PROJECTS = [
 
   {
     id: "spherex-blink",
+    pin: 1,                                // lowest pin number shows first
     repo: "vrajpat1559/PLANETX-Hackathon",
     title: "SPHEREx Blink",
     start: "2026-11-14",
