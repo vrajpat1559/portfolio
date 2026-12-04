@@ -110,10 +110,10 @@
   .cta {
     display: inline-flex; align-items: center; justify-content: space-between; gap: 60px;
     padding: 24px 44px 24px 40px; border-radius: 12px; color: #fff; font-weight: 600; font-size: 21px;
-    background: linear-gradient(90deg, var(--teal), var(--blue)); box-shadow: 0 16px 36px -18px rgba(36,86,179,.6);
-    transition: .2s;
+    background: var(--teal); transition: .2s;
   }
-  .cta:hover { transform: translateY(-2px); box-shadow: 0 22px 40px -18px rgba(36,86,179,.7); }
+  .cta:hover { background: var(--teal-deep); }
+  :root[data-theme="dark"] .cta { color: #050505; }
   .cta svg { width: 22px; height: 22px; }
   .seeking { margin-top: 52px; font-size: 18px; color: var(--text-2); }
   .seeking .mono { display: block; font-size: 14px; color: var(--text-3); margin-top: 4px; letter-spacing: .02em; }

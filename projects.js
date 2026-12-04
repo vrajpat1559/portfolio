@@ -28,12 +28,13 @@ const PROFILE = {
 const PROJECTS = [
   {
     id: "uart",
+    pin: 1,                                // lowest pin number shows first
     repo: "vrajpat1559/UART",              // GitHub repo the sync routine watches
-    title: "UART Serial Core (TX + RX)",
-    start: "2026-08-21",
+    title: "UART Transceiver",
+    start: "2026-06-01",                   // matches the resume (June 2026); first commit was Aug 2026
     end: null,
     status: "in-progress",            // wrapping up
-    progress: { value: 56, basis: "5 of 9 checklist items done in PROGRESS.md" },
+    progress: { value: 67, basis: "6 of 9 checklist items done in PROGRESS.md" },
     featured: true,
     summary:
       "A parameterized 8N1 UART transmitter and receiver written in SystemVerilog, verified with self-checking testbenches and a full-duplex loopback simulation.",
@@ -64,9 +65,9 @@ const PROJECTS = [
 
   {
     id: "hw-accelerator",
-    pin: 1,                                // lowest pin number shows first
+    pin: 2,
     repo: "vrajpat1559/AI-Hardware-Accelerator",
-    title: "AI Accelerator Simulator + Systolic Array RTL",
+    title: "TPU-Style Systolic Array Accelerator",
     start: "2026-08-30",
     end: null,
     status: "in-progress",
