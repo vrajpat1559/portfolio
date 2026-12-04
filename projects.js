@@ -1,19 +1,24 @@
 // =============================================================================
-// projects.js — the ONLY file you need to edit to update the portfolio.
+// projects.js — the only file to edit when the portfolio's content changes.
 //
-// To add a project: copy one of the objects in PROJECTS, paste it anywhere in
-// the array, and fill it in. The page sorts by start date automatically.
-// Dates are "YYYY-MM-DD". Leave `end` as null for ongoing work.
-// status: "in-progress" | "completed" | "planned"
-// progress: { value: 0-100, basis: "one line saying where the number comes from" } — the daily sync
-//           recomputes it from the repo (PROGRESS.md checklist, README roadmap table, or GitHub milestones).
+// PROFILE      name, headline, bio, contact links.
+// PROJECTS     one object per project (template at the bottom of the array).
+// SKILL_GROUPS the rows of the Toolbox.
+//
+// Project fields
+//   repo      "owner/name" on GitHub, or null. The daily sync reads commits and progress from it.
+//   pin       optional. Lowest number shows first; unpinned projects follow, in-progress before completed.
+//   start/end "YYYY-MM-DD"; end is null while the work is ongoing.
+//   status    "in-progress" | "completed" | "planned". Planned projects are hidden on the site.
+//   progress  { value: 0-100, basis: "where the number comes from" }. The sync recomputes it from the
+//             repo: PROGRESS.md checklist, else a README roadmap table, else GitHub milestones.
+//   tags      a tag containing "hackathon" adds a Hackathon label to the card.
 // =============================================================================
 
 const PROFILE = {
   name: "Vraj Patel",
-  title: "Computer Engineering @ UIC",
-  role: "RTL design & verification",          // small status pill in the nav
-  headline: ["Computer Engineering", "at the University of Illinois Chicago."],  // second part is rendered in italic serif
+  headline: ["Computer Engineering", "at the University of Illinois Chicago."],  // second part is shown in teal
+  // tagline is not shown on the page; kept as a fallback if bio is ever removed.
   tagline: "My focus is RTL design and design verification: writing SystemVerilog, checking behavior against reference models, and learning through FPGA hardware.",
   bio: "My name is Vraj Patel and I'm a computer engineering student at the University of Illinois Chicago. Most of my time goes into RTL design and verification: writing SystemVerilog, building testbenches that check my designs against reference models, and bringing them up on real FPGA hardware to see them work.",
   location: "Chicago, IL",
@@ -35,7 +40,6 @@ const PROJECTS = [
     end: null,
     status: "in-progress",            // wrapping up
     progress: { value: 67, basis: "6 of 9 checklist items done in PROGRESS.md" },
-    featured: true,
     summary:
       "A parameterized 8N1 UART transmitter and receiver written in SystemVerilog, verified with self-checking testbenches and a full-duplex loopback simulation.",
     description:
@@ -72,7 +76,6 @@ const PROJECTS = [
     end: null,
     status: "in-progress",
     progress: { value: 17, basis: "1 of 6 roadmap phases done in the repo README" },
-    featured: true,
     summary:
       "Two-person project: a Python simulator that predicts tokens/sec for TPU-style accelerator designs, validated against a weight-stationary systolic array I'm building in SystemVerilog.",
     description:
@@ -104,7 +107,6 @@ const PROJECTS = [
     end: null,
     status: "planned",
     progress: { value: 0, basis: "Not started" },
-    featured: true,
     summary:
       "A 5-stage pipelined RV32I processor in SystemVerilog with hazard detection, forwarding, and a self-checking instruction testbench.",
     description:
@@ -126,7 +128,6 @@ const PROJECTS = [
     end: null,
     status: "planned",
     progress: { value: 0, basis: "Not started" },
-    featured: true,
     summary:
       "Winter project: a full UVM testbench (agents, scoreboard, coverage) for one of my RTL designs.",
     description:
@@ -149,7 +150,6 @@ const PROJECTS = [
     end: "2026-11-17",
     status: "completed",
     progress: { value: 100, basis: "Completed" },
-    featured: false,
     summary:
       "Hackathon web tool that stacks NASA SPHEREx exposures into one image per visit and lets you blink between visits months apart, so anything that moves or changes brightness stands out.",
     description:
@@ -182,7 +182,6 @@ const PROJECTS = [
     end: null,
     status: "in-progress",
     progress: { value: 75, basis: "v1 built and running on a phone; on-device verification checklist still open" },
-    featured: false,
     summary:
       "An iPhone app for voice reminders that never leaves the phone: offline speech in, on-device voice out, encrypted storage, and alerts that keep nudging until you deal with them.",
     description:
@@ -210,11 +209,12 @@ const PROJECTS = [
   // ---------------------------------------------------------------------------
   // {
   //   id: "my-next-project",
+  //   repo: "vrajpat1559/REPO-NAME",   // or null until the repo exists
   //   title: "Project Name",
   //   start: "2027-01-01",
   //   end: null,
   //   status: "planned",
-  //   featured: false,
+  //   progress: { value: 0, basis: "Not started" },
   //   summary: "One or two sentences for the card.",
   //   description: "Longer write-up shown when the card is expanded.",
   //   tech: ["Verilog", "Python"],

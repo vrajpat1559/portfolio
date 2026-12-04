@@ -6,7 +6,7 @@
 <title>Vraj Patel — Personal Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Archivo+Narrow:wght@700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f5f6fb;
@@ -23,14 +23,10 @@
     --teal-deep: #0b6e62;
     --blue: #2456b3;
     --purple: #8b6fd6;
-    --purple-soft: #b9a6ec;
-    --amber: #b8791a;
-    --ok: #178f5a; --ok-soft: #e1f4ea;
-    --live: #b8791a; --live-soft: #fbf0dc;
-    --plan: #6f6f8a; --plan-soft: #ececf3;
+    --ok: #178f5a;
+    --trace: #a48fe0; --chip: #e6f5ef; --chip-line: #8fd3c0; --chip-inner: #f4f8fc; --chip-inner-line: #9fb3d9;
     --radius: 14px;
     --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
     --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --cond: "Archivo Narrow", "Arial Narrow", Impact, sans-serif;
   }
@@ -49,18 +45,11 @@
     --teal-deep: #5ad4be;
     --blue: #6f95ff;
     --purple: #a691ee;
-    --purple-soft: #6f5cc4;
-    --amber: #e0a54a;
-    --ok: #3dd383; --ok-soft: #10301f;
-    --live: #e0a54a; --live-soft: #33270d;
-    --plan: #9aa3b8; --plan-soft: #1f2536;
-    --dot: #2a2a2a; --trace: #7c6ad0; --chip: #0d1f1a; --chip-line: #2f8a76; --chip-inner: #0b0b0b; --chip-inner-line: #3a4a7a;
+    --ok: #3dd383;
+    --trace: #7c6ad0; --chip: #0d1f1a; --chip-line: #2f8a76; --chip-inner: #0b0b0b; --chip-inner-line: #3a4a7a;
   }
   :root[data-theme="dark"] #work { --ink: #f1f1f1; --ink-2: #cfcfcf; --ink-3: #9a9a9a; --rule: #2a2a2a; --band: #050505; }
-  :root[data-theme="dark"] .card .num, :root[data-theme="dark"] .card .meta .done { color: #3fc9b0; }
-  :root[data-theme="dark"] .rule i { background: #3fc9b0; }
-  :root[data-theme="dark"] .theme-btn { background: #111; border-color: #2a2a2a; }
-  :root { --dot: #c9c3e6; --trace: #a48fe0; --chip: #e6f5ef; --chip-line: #8fd3c0; --chip-inner: #f4f8fc; --chip-inner-line: #9fb3d9; }
+  :root[data-theme="dark"] .card .meta .done { color: var(--teal); }
   html { color-scheme: light; } html[data-theme="dark"] { color-scheme: dark; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -71,14 +60,12 @@
   a { color: inherit; text-decoration: none; }
   h1, h2, h3 { margin: 0; letter-spacing: -.02em; }
   .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
-  .eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 10px; }
-  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); flex: none; }
   .mono { font-family: var(--mono); }
 
   /* ---------- nav ---------- */
   nav { background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
   nav .wrap { display: flex; align-items: center; height: 84px; gap: 40px; }
-  .brand { display: flex; align-items: center; gap: 18px; }
+  .brand { display: flex; align-items: center; }
   .brand-name { font-family: var(--mono); font-weight: 600; font-size: 19px; letter-spacing: .12em; }
   .brand-name span { color: var(--purple); font-weight: 400; margin: 0 10px; }
   .navlinks { display: flex; gap: 36px; font-family: var(--mono); font-weight: 600; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); margin-left: auto; }
@@ -87,7 +74,7 @@
   .theme-btn:hover { color: var(--text); border-color: var(--line-strong); }
   .theme-btn svg { width: 18px; height: 18px; }
   html[data-theme="dark"] .ico-moon, html:not([data-theme="dark"]) .ico-sun { display: none; }
-  .nav-status { margin-left: 56px; color: var(--teal); font-size: 12px; }
+  :root[data-theme="dark"] .theme-btn { background: #111; border-color: #2a2a2a; }
 
   /* ---------- hero ---------- */
   .hero-bg {
@@ -97,11 +84,8 @@
       var(--bg);
   }
   .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 60px; padding-block: 120px 80px; align-items: center; }
-  .hero .eyebrow { color: var(--teal-deep); margin-bottom: 44px; }
   h1 { font-size: clamp(40px, 5.4vw, 72px); line-height: 1.02; font-weight: 600; margin-bottom: 40px; text-wrap: balance; }
-  h1 em { font-family: inherit; font-style: normal; font-weight: inherit; letter-spacing: inherit; color: var(--teal); }
-  .subhead { font-size: clamp(22px, 2.4vw, 34px); line-height: 1.35; font-weight: 400; color: var(--text); margin: 0 0 30px; max-width: 24ch; }
-  .tagline { font-size: clamp(17px, 1.5vw, 22px); color: var(--text-2); margin: 0 0 56px; max-width: 46ch; line-height: 1.7; }
+  h1 em, h2 em { font-style: normal; color: var(--teal); }
   .cta {
     display: inline-flex; align-items: center; justify-content: space-between; gap: 60px;
     padding: 24px 44px 24px 40px; border-radius: 12px; color: #fff; font-weight: 600; font-size: 21px;
@@ -110,25 +94,9 @@
   .cta:hover { background: var(--teal-deep); }
   :root[data-theme="dark"] .cta { color: #050505; }
   .cta svg { width: 22px; height: 22px; }
-  .seeking { margin-top: 52px; font-size: 18px; color: var(--text-2); }
-  .seeking .mono { display: block; font-size: 14px; color: var(--text-3); margin-top: 4px; letter-spacing: .02em; }
 
   .figure { position: relative; width: 90%; justify-self: end; }
-  .fig-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12.5px; letter-spacing: .18em; color: var(--text-2); margin-bottom: 20px; }
   .figure svg { width: 100%; height: auto; display: block; }
-
-  /* ---------- stats strip ---------- */
-  .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .stat { padding: 40px 32px; display: flex; align-items: center; gap: 20px; border-left: 1px solid var(--line); min-width: 0; flex-wrap: wrap; }
-  .stat:first-child { border-left: none; padding-left: 0; }
-  .stat .big { font-family: var(--mono); font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; letter-spacing: -.01em; white-space: nowrap; }
-  .stat:nth-child(1) .big { color: var(--teal-deep); font-size: clamp(34px, 3.4vw, 46px); }
-  .stat:nth-child(2) .big { color: var(--purple); }
-  .stat:nth-child(3) .big { color: var(--amber); }
-  .stat .lbl { font-size: 17px; color: var(--text); }
-  .stat > div { min-width: 0; flex: 1 1 140px; }
-  .stat .sub { font-size: 15px; color: var(--text-2); margin-top: 2px; }
-  .stat:nth-child(2) { flex-direction: column; align-items: flex-start; gap: 14px; }
 
   /* ---------- motion ---------- */
   .wave { animation: scope 5s linear infinite; }
@@ -156,16 +124,9 @@
     .rv { opacity: 1; transform: none; transition: none; }
   }
 
-
-
   /* ---------- sections ---------- */
   section { padding-block: 110px; }
-  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 56px; flex-wrap: wrap; }
-  .sec-head .eyebrow { color: var(--purple); margin-bottom: 18px; display: inline-flex; }
-  .sec-head .eyebrow .dot { background: var(--purple); }
   h2 { font-size: clamp(38px, 4.2vw, 56px); font-weight: 600; line-height: 1.05; }
-  h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--teal); }
-  .sec-head p { margin: 0; color: var(--text-2); font-size: 18px; max-width: 44ch; }
 
   /* ---------- work (filing bands) ---------- */
   #work {
@@ -173,9 +134,7 @@
     background: var(--band); color: var(--ink); max-width: none;
     padding-inline: max(40px, calc((100% - 1240px) / 2)); padding-block: 72px 0;
   }
-  #work .sec-head { margin-bottom: 40px; }
-  #work h2 { color: var(--ink); }
-  #work h2 em { color: var(--teal); }
+  #work h2 { color: var(--ink); margin-bottom: 40px; }
   .work { display: block; margin-inline: calc(-1 * max(40px, (100% - 1240px) / 2)); }
   .card {
     display: grid; grid-template-columns: 150px 1.05fr 1fr; gap: 48px; align-items: end;
@@ -199,7 +158,6 @@
     border-bottom: 1px solid var(--ink); text-transform: uppercase;
   }
   .card-links a:hover, .expand:hover { color: var(--teal); border-color: var(--teal); }
-  .expand svg { display: none; }
   .details { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
   .card.open .details { grid-template-rows: 1fr; }
   .details > div { overflow: hidden; }
@@ -222,15 +180,9 @@
   #about { padding-block: 90px 56px; }
   .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: start; }
   .about-h2 { margin-bottom: 28px; }
-  .about-h2 em { font-family: inherit; font-style: normal; font-weight: inherit; letter-spacing: inherit; }
-  .side-block:last-child { margin-bottom: 0; }
   .about p { font-size: 19px; color: var(--text-2); margin: 0 0 22px; line-height: 1.7; }
-  .about p strong { color: var(--text); font-weight: 600; }
-  .side-block { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 32px; margin-bottom: 18px; }
+  .side-block { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 32px; }
   .side-block h4 { margin: 0 0 16px; font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--text); font-weight: 600; }
-  .now-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-  .now-list li { display: flex; gap: 12px; align-items: baseline; font-size: 16px; }
-  .now-list .k { font-family: var(--mono); font-size: 11px; letter-spacing: .15em; color: var(--teal); width: 54px; flex: none; }
   .toolbox { margin-top: 28px; }
   .skills { display: flex; flex-direction: column; gap: 12px; }
   .skills .row { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: baseline; }
@@ -249,22 +201,14 @@
   @media (max-width: 1000px) {
     .hero { grid-template-columns: 1fr; padding-block: 72px 56px; gap: 48px; }
     .figure { width: 100%; }
-
     .card { grid-template-columns: 1fr; gap: 18px; padding: 36px 20px; align-items: start; }
     .card .num { font-size: 64px; }
     .details-inner { grid-template-columns: 1fr; gap: 24px; }
     .details-inner > div:first-child { grid-column: 1; }
     #work { padding-inline: 20px; }
     .work { margin-inline: -20px; }
-    .card .num { padding-top: 0; }
-    .details { grid-column: 1 / -1; }
-    .details-inner { grid-template-columns: 1fr; }
     .about { grid-template-columns: 1fr; gap: 40px; }
-    .stats { grid-template-columns: 1fr; }
-    .stat, .stat:first-child { border-left: none; border-top: 1px solid var(--line); padding: 28px 0; }
-    .stat:first-child { border-top: none; }
     .navlinks { display: none; }
-    .nav-status { display: none; }
     .wrap { padding: 0 20px; }
     nav .wrap { height: 68px; }
     .cta { width: 100%; font-size: 18px; padding: 20px 28px; }
@@ -272,7 +216,7 @@
   @media print {
     nav, .cta, .expand { display: none !important; }
     .details { grid-template-rows: 1fr !important; }
-    .card { break-inside: avoid; box-shadow: none; }
+    .card { break-inside: avoid; }
     section { padding-block: 40px; }
     .hero { padding-block: 20px; }
     .figure { display: none; }
@@ -348,11 +292,7 @@
 
 <main>
   <section id="work" class="wrap">
-    <div class="sec-head rv">
-      <div>
-        <h2>Projects</h2>
-      </div>
-    </div>
+    <h2 class="rv">Projects</h2>
     <div class="work" id="work-list"></div>
   </section>
 
@@ -360,9 +300,7 @@
     <section id="about" class="wrap">
       <div class="about">
         <div class="rv"><h2 class="about-h2">About <em>myself.</em></h2><div id="about-text"></div></div>
-        <div>
-          <div class="side-block rv"><h4>Contact</h4><div class="contact" id="contact"></div></div>
-        </div>
+        <div class="side-block rv"><h4>Contact</h4><div class="contact" id="contact"></div></div>
       </div>
       <div class="side-block toolbox rv"><h4>Toolbox</h4><div class="skills" id="skills"></div></div>
     </section>
@@ -403,32 +341,14 @@
   $("#headline").innerHTML = `${esc(hl[0])} <em>${esc(hl[1])}</em>`;
   document.title = `${P.name} — Personal Portfolio`;
 
-
-  /* ---- project icons ---- */
-  const ICONS = {
-    wave:     '<path d="M2 14h3V7h3v11h3V5h3v14h3V9h4"/>',
-    grid:     '<path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/>',
-    pipeline: '<rect x="2" y="8.5" width="5" height="7" rx="1.2"/><rect x="9.5" y="8.5" width="5" height="7" rx="1.2"/><rect x="17" y="8.5" width="5" height="7" rx="1.2"/><path d="M7 12h2.5M14.5 12H17"/>',
-    check:    '<path d="M3 6l2 2 3.5-3.5M3 13l2 2 3.5-3.5M3 20l2 2 3.5-3.5M12 6h9M12 13h9M12 20h9"/>',
-    chip:     '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
-  };
-  const iconFor = p => {
-    const t = (p.tags || []).map(x => x.toLowerCase()), id = (p.id || "").toLowerCase();
-    if (id.includes("uart")) return ICONS.wave;
-    if (id.includes("accel") || t.includes("accelerator")) return ICONS.grid;
-    if (id.includes("risc") || id.includes("cpu") || t.includes("cpu")) return ICONS.pipeline;
-    if (id.includes("uvm") || t.includes("uvm") || t.includes("verification")) return ICONS.check;
-    return ICONS.chip;
-  };
-  const iconSvg = p => `<span class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${iconFor(p)}</svg></span>`;
-
   /* ---- work ---- */
-  const order = { "in-progress": 0, completed: 1, planned: 2 };
-  const shown = PROJECTS.filter(p => p.status !== "planned");   // planned projects appear once their repo exists
-  const sorted = [...shown].sort((a, b) => ((a.pin || 99) - (b.pin || 99)) || order[a.status] - order[b.status] || (a.status === "planned" ? parse(a.start) - parse(b.start) : parse(b.start) - parse(a.start)));
+  // Planned projects stay hidden until their repo exists. Order: pinned first (lowest pin), then in-progress, then completed, newest first.
+  const order = { "in-progress": 0, completed: 1 };
+  const shown = PROJECTS.filter(p => p.status !== "planned");
+  const sorted = [...shown].sort((a, b) => ((a.pin || 99) - (b.pin || 99)) || order[a.status] - order[b.status] || parse(b.start) - parse(a.start));
   $("#work-list").innerHTML = sorted.map((p, i) => {
     const ms = [...(p.milestones || [])].sort((a, b) => parse(b.date) - parse(a.date));
-    const range = p.end && fmt(p.end) === fmt(p.start) ? fmt(p.start) : `${fmt(p.start)} — ${p.end ? fmt(p.end) : p.status === "planned" ? "upcoming" : "present"}`;
+    const range = p.end && fmt(p.end) === fmt(p.start) ? fmt(p.start) : `${fmt(p.start)} — ${p.end ? fmt(p.end) : "present"}`;
     const pv = Math.max(0, Math.min(100, +(p.progress && p.progress.value) || 0));
     const team = (p.tags || []).some(t => /hackathon/i.test(t)) ? " · Hackathon" : "";
     return `
@@ -464,11 +384,7 @@
   });
 
   /* ---- about ---- */
-  const live = PROJECTS.filter(p => p.status === "in-progress");
-  const next = PROJECTS.filter(p => p.status === "planned").sort((a, b) => parse(a.start) - parse(b.start));
-  const done = PROJECTS.filter(p => p.status === "completed");
   $("#about-text").innerHTML = `<p>${esc(P.bio || P.tagline)}</p>`;
-
 
   /* ---- reveals, scroll spy, back to top ---- */
   const revealEls = document.querySelectorAll(".rv");
@@ -488,17 +404,15 @@
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   totop.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
 
-  const count = {};
-  PROJECTS.forEach(p => (p.tech || []).forEach(t => count[t] = (count[t] || 0) + 1));
+  /* ---- toolbox: SKILL_GROUPS, plus an "Other" row for any project tech not listed there ---- */
   const groups = typeof SKILL_GROUPS !== "undefined" ? { ...SKILL_GROUPS } : {};
   const placed = new Set(Object.values(groups).flat());
-  const other = Object.keys(count).filter(t => !placed.has(t));
+  const other = [...new Set(PROJECTS.flatMap(p => p.tech || []))].filter(t => !placed.has(t));
   if (other.length) groups["Other"] = other;
-  $("#skills").innerHTML = Object.entries(groups).map(([g, list]) => {
-    const items = list;
-    return items.length ? `<div class="row"><b>${esc(g)}</b><div>${items.map(t => `<span>${esc(t)}</span>`).join("")}</div></div>` : "";
-  }).join("");
+  $("#skills").innerHTML = Object.entries(groups).map(([g, list]) =>
+    list.length ? `<div class="row"><b>${esc(g)}</b><div>${list.map(t => `<span>${esc(t)}</span>`).join("")}</div></div>` : "").join("");
 
+  /* ---- contact ---- */
   const cl = [];
   if (P.email) cl.push(`<a href="mailto:${esc(P.email)}">${esc(P.email)}</a>`);
   (P.links || []).forEach(l => cl.push(`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`));

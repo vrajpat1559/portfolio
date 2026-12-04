@@ -1,51 +1,57 @@
 # Personal Portfolio
 
-Static, single-page portfolio. No build step, no dependencies. Double-click `index.html`.
-Projects are shown as "filing" bands (big teal index number, condensed uppercase title, one hard progress rule) that follow the page colour in each mode; planned projects stay hidden until their repo exists.
-Light and dark themes: the toggle in the top-right corner remembers your choice; first visit follows the system setting.
+Source for https://vrajpat1559.github.io/portfolio/
 
-The two earlier designs (vertical timeline, green sidebar) live on the `old-designs` branch.
+A static, single-page site. No framework, no build step, no dependencies: `index.html` holds the
+layout, styles, and script, and `projects.js` holds all of the content.
 
-## Add / edit projects
+## Editing content
 
-Everything lives in `projects.js`:
+Everything shown on the page comes from `projects.js`:
 
-- `PROFILE` — name, title, role pill, headline (two parts, second is italic), subhead, tagline, seeking/focus lines, location, email, links, and the three `stats` tiles under the hero.
-- `PROJECTS` — one object per project. Copy the template at the bottom of the array.
-- `SKILL_GROUPS` — optional buckets for the Skills section. Unlisted tech lands under "Other".
+- `PROFILE`: name, headline, bio, location, email, links.
+- `PROJECTS`: one object per project. A commented template sits at the bottom of the array.
+- `SKILL_GROUPS`: the rows of the Toolbox.
 
-Fields per project:
+Project fields:
 
-| field         | notes                                                              |
-|---------------|--------------------------------------------------------------------|
-| `start`/`end` | `"YYYY-MM-DD"`; `end: null` for ongoing (planned bars default to 3 months) |
-| `status`      | `"in-progress"`, `"completed"`, or `"planned"`                     |
-| `featured`    | full-width card in the grid                                        |
-| `tech`        | feeds Skills and the stats                                         |
-| `tags`        | feeds the filter chips                                             |
-| `milestones`  | `{ date, text }` — shown on the card and in the full write-up                     |
-| `progress`    | `{ value, basis }` — 0–100 meter on the card; the daily sync recomputes it from the repo |
-| `links`       | `{ label, url }` — local paths or URLs                             |
+| field         | notes |
+|---------------|-------|
+| `repo`        | `"owner/name"` on GitHub, or `null`. The daily sync reads commits and progress from it. |
+| `pin`         | Optional. Lowest number shows first. Unpinned projects follow, in-progress before completed. |
+| `start`/`end` | `"YYYY-MM-DD"`. `end` is `null` while the work is ongoing. |
+| `status`      | `"in-progress"`, `"completed"`, or `"planned"`. Planned projects are hidden on the site. |
+| `progress`    | `{ value, basis }`. The bar on the card, and the line under it saying where the number comes from. |
+| `summary`     | The short text on the card. |
+| `description`, `highlights`, `milestones` | Shown when "Read the write-up" is opened. |
+| `tech`        | The line under the title. |
+| `links`       | `{ label, url }` pairs shown on the card. |
 
-Anything containing the word `TODO` renders in purple so placeholders are easy to spot.
+A project card can be linked directly, already open: `index.html#p-<id>`.
 
-Tip: `git log --date=short --pretty='%ad %s'` inside a project repo gives you milestone dates for free.
+## How progress stays current
 
-## Export for a resume
+A scheduled task runs each morning, reads every project's GitHub repo, and updates `projects.js`:
 
-Press Ctrl+P in the browser. The print stylesheet flattens to one column, expands every
-card and the full activity log, and prints link URLs inline. Deep-link a project with `index.html#p-uart`.
+- new commits become dated entries in the project's log;
+- the progress value is recomputed from the repo's `PROGRESS.md` checklist, or a roadmap table in
+  its README, or its GitHub milestones;
+- a planned project becomes in-progress, and so appears on the site, once its repo has real commits.
 
-## Preview through Claude Code
+Pushing to `main` redeploys the site through GitHub Pages.
 
-`serve.ps1` is a tiny PowerShell static server on port 8765 used by the Browser pane
-(no Python or Node needed). Run it yourself with:
+## Running it locally
+
+Open `index.html` in a browser. Or serve the folder:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File serve.ps1
 ```
 
-## Put it online (later)
+then visit http://localhost:8765.
 
-Push this folder to a GitHub repo and enable GitHub Pages (Settings > Pages > Deploy from branch).
-Then swap the local `../UART` link for the repo URL.
+## Other notes
+
+- Light and dark themes. The toggle in the nav remembers the choice; a first visit follows the system setting.
+- Animations are switched off for visitors who ask their system for reduced motion.
+- Earlier designs are kept on the `old-designs` branch.
