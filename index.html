@@ -235,8 +235,10 @@
   .now-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
   .now-list li { display: flex; gap: 12px; align-items: baseline; font-size: 16px; }
   .now-list .k { font-family: var(--mono); font-size: 11px; letter-spacing: .15em; color: var(--teal); width: 54px; flex: none; }
-  .skills { display: flex; flex-direction: column; gap: 14px; }
-  .skills .row { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: baseline; }
+  .toolbox { margin-top: 28px; }
+  .skills { display: flex; flex-direction: column; gap: 12px; }
+  .skills .row { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: baseline; }
+  @media (max-width: 600px) { .skills .row { grid-template-columns: 1fr; gap: 6px; } }
   .skills .row b { font-family: var(--mono); font-size: 11px; letter-spacing: .15em; color: var(--text-3); font-weight: 500; text-transform: uppercase; }
   .skills .row div { display: flex; flex-wrap: wrap; gap: 6px; }
   .skills .row span { font-size: 14px; padding: 4px 10px; border-radius: 7px; background: var(--panel-2); border: 1px solid var(--line); }
@@ -355,10 +357,10 @@
       <div class="about">
         <div class="rv"><h2 class="about-h2">About <em>myself.</em></h2><div id="about-text"></div></div>
         <div>
-          <div class="side-block rv"><h4>Toolbox</h4><div class="skills" id="skills"></div></div>
           <div class="side-block rv"><h4>Contact</h4><div class="contact" id="contact"></div></div>
         </div>
       </div>
+      <div class="side-block toolbox rv"><h4>Toolbox</h4><div class="skills" id="skills"></div></div>
     </section>
   </div>
 </main>

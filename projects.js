@@ -230,5 +230,5 @@ const SKILL_GROUPS = {
   "Verification": ["Self-checking Testbenches", "Directed Test Development", "Functional Simulation", "UVM"],
   "Tools":        ["Icarus Verilog", "GTKWave", "Quartus Prime", "Questa", "Git"],
   "Hardware":     ["FPGA Synthesis & Implementation", "FSM Design", "UART Protocols", "Intel Cyclone 10 FPGA", "RISC-V RV32I"],
-  "Software":     ["Swift", "SwiftUI", "Core ML", "FastAPI", "NumPy", "JavaScript", "Amazon S3", "Render"],
+  "Software":     ["Swift", "SwiftUI", "Core ML", "CryptoKit", "XCTest", "FastAPI", "NumPy", "JavaScript", "Amazon S3", "Render"],
 };
